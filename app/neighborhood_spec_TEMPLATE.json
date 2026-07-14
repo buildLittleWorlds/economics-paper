@@ -1,0 +1,101 @@
+{
+  "_readme": [
+    "TEMPLATE for the frozen neighborhood spec. At the Session 3 freeze (Gate 2):",
+    "1. Copy this file to neighborhood_spec.json (same folder as the engine).",
+    "2. Delete the candidate prompts you did NOT choose (keep 2-3 per neighborhood).",
+    "3. Fill in the edge-case rationales and parameters you decided.",
+    "4. Set frozen to true and frozen_date to the freeze date.",
+    "5. Commit the file BEFORE running any results. The notebook refuses to export",
+    "   results.json while frozen is false.",
+    "This JSON is the machine-readable twin of admin/neighborhood-spec-FROZEN-<date>.md;",
+    "the prose file records rationale, this file drives the code.",
+    "Worksheet for the whole ritual (predictions first!): admin/freeze-worksheet.md"
+  ],
+  "frozen": false,
+  "frozen_date": null,
+  "spec_name": "relational-task-neighborhoods",
+  "paper": "Where AI Still Keeps Humans In The Loop: Relational Task Neighborhoods In Observed Claude Usage",
+  "data_release": "Anthropic Economic Index, 2025 release (Handa et al.); release_2025_02_10 broad file, release_2025_03_27 task files",
+  "neighborhoods": [
+    {
+      "name": "learning_tutoring",
+      "label": "Learning and tutoring",
+      "prompts": [
+        "help someone learn a new concept",
+        "tutor a student through a problem step by step",
+        "explain an idea so a beginner can understand it",
+        "help someone prepare for a test or exam"
+      ],
+      "keywords": ["teach", "tutor", "instruct", "student", "learn", "curriculum", "lesson", "educat"]
+    },
+    {
+      "name": "counseling_care",
+      "label": "Counseling, guidance, and care",
+      "prompts": [
+        "guide a client through a personal problem",
+        "provide care or emotional support",
+        "counsel someone facing a difficult decision",
+        "support a patient managing a health condition"
+      ],
+      "keywords": ["counsel", "therap", "patient", "emotional", "mental health", "psycholog", "social work"]
+    },
+    {
+      "name": "hospitality_food_personal",
+      "label": "Hospitality, food, and personal services",
+      "prompts": [
+        "create a welcoming experience for a guest",
+        "plan a meal or menu for a client",
+        "help a traveler plan a trip",
+        "provide a personal service to a customer"
+      ],
+      "keywords": ["guest", "hospitality", "menu", "meal", "restaurant", "hotel", "travel", "customer service"]
+    },
+    {
+      "name": "creative_revision_communication",
+      "label": "Creative revision and human-facing communication",
+      "prompts": [
+        "revise writing with a person in the loop",
+        "give feedback on someone's draft",
+        "help someone communicate a message to an audience",
+        "edit a document to match what the author wants"
+      ],
+      "keywords": ["edit", "revise", "draft", "proofread", "manuscript", "audience", "communicat"]
+    }
+  ],
+  "contrast_group": {
+    "name": "software_debugging",
+    "label": "Software and debugging (contrast)",
+    "prompts": [
+      "debug a software error",
+      "fix code that is not working",
+      "write a program to automate a task"
+    ],
+    "keywords": ["debug", "software", "code", "program", "database", "web applic"]
+  },
+  "parameters": {
+    "k_grid": [25, 50, 100],
+    "headline_k": 50,
+    "prevalence_floor": {
+      "mode": "sensitivity_row",
+      "_options": "none | bottom_decile | sensitivity_row (report with and without the floor)",
+      "floor_quantile": 0.10
+    },
+    "weighting": "task_pct_v2 pct column; weighted margin = prevalence-weighted mean of (augmentation% - automation%) among classified interactions",
+    "overlap_rule": {
+      "mode": "assign_highest_similarity",
+      "_options": "assign_highest_similarity | allow_overlap_and_disclose",
+      "rationale": "FILL IN during freeze: why this rule"
+    },
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "no_hand_pruning": true
+  },
+  "edge_case_rules": {
+    "nutrition_dietetics": "FILL IN: care neighborhood or hospitality/food? and why",
+    "tutoring_vs_doing_homework": "FILL IN: suggested rule - the prompt match defines membership; surprising members are disclosed, not removed",
+    "customer_service_vs_sales": "FILL IN: suggested rule - keep and disclose",
+    "other": ""
+  },
+  "signatures": {
+    "author": null
+  }
+}
